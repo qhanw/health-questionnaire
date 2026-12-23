@@ -1,12 +1,13 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/api/sc-hq/(.*)",
-      "destination": "/api/proxy"
+      "source": "/api/sc-hq/:path*",
+      "destination": "https://api.qhan.wang/sc-hq/:path*"
     },
     {
       "source": "/(.*)",
-      "destination": "/"
+      "destination": "/index.html"
     }
   ]
 }

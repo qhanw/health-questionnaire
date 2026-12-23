@@ -1,5 +1,19 @@
 // api/proxy.js
-// 该服务为 vercel serve跨域处理
+// 该服务为 vercel serve跨域处理, 新的配置方式不用需要, 该文件只为一个备份
+// 配合 vercel.json
+// {
+//   "rewrites": [
+//     {
+//       "source": "/api/sc-hq/(.*)",
+//       "destination": "/api/proxy"
+//     },
+//     {
+//       "source": "/(.*)",
+//       "destination": "/"
+//     }
+//   ]
+// }
+
 import { createProxyMiddleware } from "http-proxy-middleware";
 
 // Expose the proxy on the "/api/*" endpoint.
