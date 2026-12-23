@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import { Button, NavBar, Grid, Modal, Form } from "antd-mobile";
 
@@ -223,19 +223,17 @@ export default function Page() {
                 block
                 color="primary"
                 onClick={async () => {
-                  const values = await form
-                    .validateFields()
-                    .catch(({ errorFields }) => {
-                      const errs = errorFields.reduce(
-                        (prev: any, next: any) => [...prev, ...next.errors],
-                        []
-                      );
+                  const values = await form.validateFields().catch(({ errorFields }) => {
+                    const errs = errorFields.reduce(
+                      (prev: any, next: any) => [...prev, ...next.errors],
+                      [],
+                    );
 
-                      alert({
-                        title: "提交验证失败",
-                        content: errs.map((c: any) => <div key={c}>{c}</div>),
-                      });
+                    alert({
+                      title: "提交验证失败",
+                      content: errs.map((c: any) => <div key={c}>{c}</div>),
                     });
+                  });
 
                   if (values) {
                     const cache = storage.get("fieldsValue") || {};

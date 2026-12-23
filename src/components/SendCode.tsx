@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Button, ButtonProps } from "antd-mobile";
+import { Button, type ButtonProps } from "antd-mobile";
 
 // 获取格式化的模板文本
 function getTemplateText(runText: string, second: number): string {
@@ -41,24 +41,23 @@ export interface SendCodeLocale {
 export type SendCodeStatus = 0 | 1 | 2;
 
 const SendCode: React.FC<SendCodeProps> = ({
-  start,
+  start = false,
   initText = "获取验证码",
   runText = "{%s}秒后重新获取",
   resetText = "重新获取验证码",
   onEnd,
-  second,
+  second = 60,
   storageKey,
   ...rest
 }) => {
   const [status, setStatus] = useState<SendCodeStatus>(start ? 1 : 0);
   const [runSecond, setRunSecond] = useState<number | undefined>(second);
-  const timer: any = useRef<NodeJS.Timer>(null);
+  const timer: any = useRef<ReturnType<typeof setTimeout>>(null);
 
   useEffect(() => {
     // 获取存储的倒计时时间
     const storageLastSecond = ~~(
-      (+(window.sessionStorage.getItem(storageKey || "") || 0) -
-        new Date().getTime()) /
+      (+(window.sessionStorage.getItem(storageKey || "") || 0) - new Date().getTime()) /
       1000
     );
     // 执行剩下的倒计时
@@ -134,9 +133,5 @@ const SendCode: React.FC<SendCodeProps> = ({
 };
 
 SendCode.displayName = "SendCode";
-SendCode.defaultProps = {
-  start: false,
-  second: 60,
-};
 
 export default SendCode;

@@ -8,7 +8,7 @@ import {
   ProFormText,
 } from "@ant-design/pro-components";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 // import type { CSSProperties } from "react";
 import { useState } from "react";
@@ -27,14 +27,7 @@ type LoginType = "phone" | "account";
 // };
 
 const LoginMessage = ({ content }: { content: string }) => {
-  return (
-    <Alert
-      style={{ marginBottom: 24 }}
-      message={content}
-      type="error"
-      showIcon
-    />
-  );
+  return <Alert style={{ marginBottom: 24 }} message={content} type="error" showIcon />;
 };
 
 export default function UserLogin() {
@@ -106,7 +99,7 @@ export default function UserLogin() {
                 size: "large",
                 prefix: <UserOutlined className={"prefixIcon"} />,
               }}
-              placeholder={"用户名: admin or user"}
+              placeholder={"用户名: admin"}
               rules={[{ required: true, message: "请输入用户名!" }]}
             />
             <ProFormText.Password
@@ -115,14 +108,12 @@ export default function UserLogin() {
                 size: "large",
                 prefix: <LockOutlined className={"prefixIcon"} />,
               }}
-              placeholder={"密码: ant.design"}
+              placeholder={"密码: 123123"}
               rules={[{ required: true, message: "请输入密码！" }]}
             />
           </>
         )}
-        {loginStatus === "error" && loginType === "phone" && (
-          <LoginMessage content="验证码错误" />
-        )}
+        {loginStatus === "error" && loginType === "phone" && <LoginMessage content="验证码错误" />}
         {loginType === "phone" && (
           <>
             <ProFormText

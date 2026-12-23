@@ -1,11 +1,6 @@
-import {
-  ChromeFilled,
-  CrownFilled,
-  SmileFilled,
-  UnorderedListOutlined,
-} from "@ant-design/icons";
+import { ChromeFilled, CrownFilled, SmileFilled, UnorderedListOutlined } from "@ant-design/icons";
 
-export default {
+export const defaultProps = {
   route: {
     path: "/adm",
     routes: [

@@ -8,14 +8,14 @@ export function useSign() {
     loading,
   } = useRequest(
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    async (d: API.LoginParams, fn?: () => void) => {
+    async (d: API.LoginParams, _?: () => void) => {
       const { data: res } = await request("/api/sc-hq/auth/login", {
         method: "post",
         data: d,
       });
       return res;
     },
-    { manual: true, onSuccess: () => {} }
+    { manual: true, onSuccess: () => {} },
   );
 
   return { sign, loading };

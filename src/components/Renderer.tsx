@@ -1,11 +1,11 @@
 import React from "react";
 
-import { List, Input, Picker, Form, Radio } from "antd-mobile";
+import { List, Input, Form } from "antd-mobile";
 
 import RadioGroup from "./RadioGroup";
 import CheckboxGroup from "./CheckboxGroup";
 // import FormItem from "./FormItem";
-import area from "../area";
+// import area from "../area";
 import Location from "./Location";
 
 export type QuestionType = {
@@ -52,10 +52,7 @@ function Renderer({ data }: RendererType) {
             }
             rules={question.rules}
           >
-            <RadioGroup
-              options={question.options || []}
-              remark={question.remark}
-            />
+            <RadioGroup options={question.options || []} remark={question.remark} />
           </FormItem>
         );
       case "checkbox":
@@ -69,10 +66,7 @@ function Renderer({ data }: RendererType) {
             }
             rules={question.rules}
           >
-            <CheckboxGroup
-              options={question.options || []}
-              remark={question.remark}
-            />
+            <CheckboxGroup options={question.options || []} remark={question.remark} />
           </FormItem>
         );
 
@@ -126,9 +120,7 @@ function Renderer({ data }: RendererType) {
   return (
     <>
       {data.map((q) => (
-        <React.Fragment key={q.order}>
-          {renderNode(q as QuestionType)}
-        </React.Fragment>
+        <React.Fragment key={q.order}>{renderNode(q as QuestionType)}</React.Fragment>
       ))}
     </>
   );

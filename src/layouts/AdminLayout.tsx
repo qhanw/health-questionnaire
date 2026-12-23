@@ -13,13 +13,13 @@ import { ProLayout } from "@ant-design/pro-components";
 
 import { Input, Dropdown } from "antd";
 
-import { useNavigate, useLocation, Outlet, Navigate } from "react-router-dom";
+import { useNavigate, useLocation, Outlet, Navigate } from "react-router";
 
 import { useRequest } from "ahooks";
 import request from "@/utils/request";
 import { local } from "@/utils/utils";
 
-import defaultProps from "./_defaultProps";
+import { defaultProps } from "./_defaultProps";
 
 const settings: Partial<ProSettings> | undefined = {
   fixSiderbar: true,
@@ -42,7 +42,7 @@ function useUserInfo() {
       onSuccess: (d) => {
         local.set("userinfo", d);
       },
-    }
+    },
   );
 
   return { data, loading };
@@ -73,7 +73,7 @@ export default function BaseLayout() {
         src: "https://qhan.wang/favicon.png",
         size: "small",
         title: "Qhan W",
-        render: (props, dom) => {
+        render: (_, dom) => {
           return (
             <Dropdown
               menu={{
@@ -101,7 +101,6 @@ export default function BaseLayout() {
           props.layout !== "side" && document.body.clientWidth > 1400 ? (
             <div
               key="SearchOutlined"
-              aria-hidden
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -119,7 +118,7 @@ export default function BaseLayout() {
                 }}
                 prefix={<SearchOutlined />}
                 placeholder="搜索方案"
-                bordered={false}
+                variant="borderless"
               />
               <PlusCircleFilled
                 style={{

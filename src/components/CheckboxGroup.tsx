@@ -48,10 +48,13 @@ function CheckboxGroup({
       } else {
         const temp = [...(next || []), v].filter((c) => c !== -2);
 
-        next = options.reduce((prev, curr) => {
-          if (temp?.includes(curr.value)) prev.push(curr.value);
-          return prev;
-        }, [] as (string | number)[]);
+        next = options.reduce(
+          (prev, curr) => {
+            if (temp?.includes(curr.value)) prev.push(curr.value);
+            return prev;
+          },
+          [] as (string | number)[],
+        );
 
         next = [...next, ...temp.filter((c) => `${c}`.includes("$"))];
       }
@@ -97,10 +100,7 @@ function CheckboxGroup({
       {remark && finalVal?.includes(-1) ? (
         <Input
           placeholder="选择其它时填写"
-          value={`${finalVal?.find((c) => `${c}`.includes("$")) || ""}`.replace(
-            "$",
-            ""
-          )}
+          value={`${finalVal?.find((c) => `${c}`.includes("$")) || ""}`.replace("$", "")}
           onChange={onInputChange}
         />
       ) : null}

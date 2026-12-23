@@ -1,19 +1,20 @@
 import { useRef } from "react";
 import { Button } from "antd";
 import type { FormInstance } from "antd";
-import { PageContainer, ProTable } from "@ant-design/pro-components";
+import { ProTable } from "@ant-design/pro-components";
 import type { ProColumns, ActionType } from "@ant-design/pro-components";
 
 import request from "@/utils/request";
 
 export default function TableList() {
-  const actionRef = useRef<ActionType>();
-  const formRef = useRef<FormInstance>();
+  const actionRef = useRef<ActionType>(undefined);
+  const formRef = useRef<FormInstance>(undefined);
 
   const fetchList = async ({ keyword, ...rest }: any) => {
     const { data: res }: any = await request("/api/sc-hq/qtn", {
       params: { ...rest, keyword: keyword || "" },
     });
+
     const { data = [], pagination } = res || {};
     return { data, total: pagination?.total || 0, success: true };
   };
@@ -33,37 +34,35 @@ export default function TableList() {
   ];
 
   return (
-    <PageContainer title={false}>
-      <ProTable<API.RuleListItem, API.PageParams>
-        headerTitle="问卷列表"
-        actionRef={actionRef}
-        formRef={formRef}
-        rowKey="id"
-        toolBarRender={() => [
-          <Button
-            key="export"
-            // onClick={() => {
-            //   window.location.href = `http://api.1dgt.com/pc/wenJuan/exportCsv${stringify(
-            //     formRef.current?.getFieldsValue(),
-            //     { addQueryPrefix: true },
-            //   )}`;
-            // }}
-            onClick={() => (window.location.href = `/api/sc-hq/qtn/export-csv`)}
-          >
-            导出
-          </Button>,
-        ]}
-        search={false}
-        request={fetchList}
-        options={{
-          search: {
-            enterButton: true,
-            allowClear: true,
-            placeholder: "请输入地址",
-          },
-        }}
-        columns={columns}
-      />
-    </PageContainer>
+    <ProTable<API.RuleListItem, API.PageParams>
+      headerTitle="问卷列表"
+      actionRef={actionRef}
+      formRef={formRef}
+      rowKey="id"
+      toolBarRender={() => [
+        <Button
+          key="export"
+          // onClick={() => {
+          //   window.location.href = `http://api.1dgt.com/pc/wenJuan/exportCsv${stringify(
+          //     formRef.current?.getFieldsValue(),
+          //     { addQueryPrefix: true },
+          //   )}`;
+          // }}
+          onClick={() => (window.location.href = `/api/sc-hq/qtn/export-csv`)}
+        >
+          导出
+        </Button>,
+      ]}
+      search={false}
+      request={fetchList}
+      options={{
+        search: {
+          enterButton: true,
+          allowClear: true,
+          placeholder: "请输入地址",
+        },
+      }}
+      columns={columns}
+    />
   );
 }

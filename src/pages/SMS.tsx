@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Form, Input, Toast, Button } from "antd-mobile";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import SendCode from "../components/SendCode";
 import { useValidateCode, useGetCode } from "../service";
 import { storage } from "../utils/utils";
@@ -32,8 +32,7 @@ export default function SMS() {
 
     const { tel, code } = v || {};
 
-    if (!tel)
-      return Toast.show({ icon: "fail", content: "请输入11位手机号码！" });
+    if (!tel) return Toast.show({ icon: "fail", content: "请输入11位手机号码！" });
 
     if (!code) return Toast.show({ icon: "fail", content: "请输入验证码！" });
 
@@ -77,13 +76,7 @@ export default function SMS() {
         form={form}
         layout="horizontal"
         footer={
-          <Button
-            loading={loading}
-            block
-            type="submit"
-            color="primary"
-            onClick={onValidate}
-          >
+          <Button loading={loading} block type="submit" color="primary" onClick={onValidate as any}>
             开始验证
           </Button>
         }

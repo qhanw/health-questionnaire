@@ -1,11 +1,5 @@
 import { Suspense, lazy } from "react";
-import {
-  BrowserRouter,
-  Navigate,
-  Routes,
-  Route,
-  Outlet,
-} from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, Outlet } from "react-router";
 import NoMatch from "./NoMatch";
 import { local } from "./utils/utils";
 

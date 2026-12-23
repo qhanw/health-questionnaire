@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
-import { List, SpinLoading, Grid } from "antd-mobile";
+import { SpinLoading, Grid } from "antd-mobile";
 import { RightOutline } from "antd-mobile-icons";
 import "./Location.css";
 
@@ -10,7 +10,7 @@ type LocationType = {
 };
 const Location: React.FC<LocationType> = ({ onChange, value }) => {
   const [position, setPosition] = useState<any>();
-  const [geolocation, setGeolocation] = useState<any>();
+  const [geolocation /* setGeolocation */] = useState<any>();
   const [isFirst, setIsFirst] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -37,7 +37,7 @@ const Location: React.FC<LocationType> = ({ onChange, value }) => {
         setPosition({ status: 0, timestamp: new Date() });
         setLoading(false);
       },
-      { timeout: 8000 }
+      { timeout: 8000 },
     );
   }, [geolocation]);
 
@@ -53,9 +53,7 @@ const Location: React.FC<LocationType> = ({ onChange, value }) => {
       return "当前位置不在川内，不能参与该问卷调查！";
     }
 
-    const area = [position.city, position.district, position.addr].filter(
-      (c) => c
-    );
+    const area = [position.city, position.district, position.addr].filter((c) => c);
 
     if (onChange) onChange(area);
 
@@ -66,10 +64,7 @@ const Location: React.FC<LocationType> = ({ onChange, value }) => {
     <Grid className="cus-location" columns={2}>
       <Grid.Item>地址（四川省）</Grid.Item>
       <Grid.Item>
-        <div
-          className="cus-location-flex"
-          {...(!loading ? { onClick: onGetLocation } : {})}
-        >
+        <div className="cus-location-flex" {...(!loading ? { onClick: onGetLocation } : {})}>
           <span
             className={[
               "cus-location-desc",

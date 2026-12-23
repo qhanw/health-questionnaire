@@ -1,7 +1,7 @@
 import axios from "axios";
 import type { AxiosRequestConfig } from "axios";
 import { notification } from "antd";
-import { redirect } from "react-router-dom";
+import { redirect } from "react-router";
 import { local } from "@/utils/utils";
 
 // 添加响应拦截器
@@ -28,7 +28,7 @@ axios.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default function request(url: string, options?: AxiosRequestConfig) {
@@ -37,8 +37,6 @@ export default function request(url: string, options?: AxiosRequestConfig) {
     ...options,
     url,
     // 配置身份信息
-    ...(token
-      ? { headers: { authorization: `Bearer ${token}`, ...options?.headers } }
-      : {}),
+    ...(token ? { headers: { authorization: `Bearer ${token}`, ...options?.headers } } : {}),
   });
 }

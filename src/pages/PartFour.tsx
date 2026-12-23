@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Button, List, NavBar, Grid, Input, Modal, Form } from "antd-mobile";
 import RadioGroup from "../components/RadioGroup";
 import CheckboxGroup from "../components/CheckboxGroup";
@@ -54,10 +54,7 @@ export default function Page() {
 
   const onSubmit = async () => {
     const values = await form.validateFields().catch(({ errorFields }) => {
-      const errs = errorFields.reduce(
-        (prev: any, next: any) => [...prev, ...next.errors],
-        []
-      );
+      const errs = errorFields.reduce((prev: any, next: any) => [...prev, ...next.errors], []);
 
       alert({
         title: "提交验证失败",
@@ -80,10 +77,10 @@ export default function Page() {
               ...a,
               [`q${b[0].replace(/\./gi, "_")}`]: b[1],
             }),
-            {} as any
+            {} as any,
           ),
         }),
-        {} as any
+        {} as any,
       );
 
       run(submitValues, () => {
@@ -106,12 +103,7 @@ export default function Page() {
               </Button>
             </Grid.Item>
             <Grid.Item>
-              <Button
-                block
-                color="primary"
-                loading={loading}
-                onClick={onSubmit}
-              >
+              <Button block color="primary" loading={loading} onClick={onSubmit}>
                 提交
               </Button>
             </Grid.Item>

@@ -3,11 +3,7 @@ export const remarkValidator = (_: any, value: any) => {
     return Promise.reject(`问题${_.field}：至少选择一项！`);
   }
 
-  if (
-    value &&
-    value.includes(-1) &&
-    !value.some((c: any) => `${c}`.includes("$"))
-  ) {
+  if (value && value.includes(-1) && !value.some((c: any) => `${c}`.includes("$"))) {
     return Promise.reject(`问题${_.field}：请注明其它选项描述！`);
   }
   return Promise.resolve();
